@@ -1,0 +1,1 @@
+<template><router-view :key="sessionViewKey" /></template><script setup>import {computed} from 'vue';import {useUser} from '@/utils/user';const {userInfo}=useUser();const sessionViewKey=computed(()=>userInfo.value?.id || 'guest')</script>

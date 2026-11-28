@@ -1,0 +1,175 @@
+/* These selectors also win when the legacy shared panel's scoped CSS loads later. */
+.el-dialog.store-support-dialog .support-panel.support-panel--compact {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.el-dialog.store-support-dialog .support-panel__main {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+.el-dialog.store-support-dialog .support-panel__header {
+  padding: 5px 0 12px;
+  border: 0;
+  min-height: 46px;
+  flex: none;
+}
+.el-dialog.store-support-dialog .support-panel__header h2 {
+  display: none;
+}
+.el-dialog.store-support-dialog .support-panel__header p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6f8c7b;
+}
+.el-dialog.store-support-dialog .support-header-actions > button {
+  min-height: 34px;
+  border: 1px solid #c0dcd0;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: white;
+  color: var(--store-accent);
+  font-size: 12px;
+}
+.el-dialog.store-support-dialog .support-panel__composer {
+  padding: 12px 0 0;
+  border: 0;
+  background: white;
+  flex: none;
+}
+.el-dialog.store-support-dialog .support-input-row {
+  align-items: stretch;
+  gap: 10px;
+}
+.el-dialog.store-support-dialog .support-panel__composer textarea {
+  min-height: 68px;
+  max-height: 110px;
+  padding: 10px 12px;
+  border: 1px solid #dce7e0;
+  border-radius: 6px;
+  resize: vertical;
+  background: white;
+  font:
+    14px/1.7 "Microsoft YaHei",
+    sans-serif;
+  color: #244236;
+}
+.el-dialog.store-support-dialog .support-panel__composer textarea:focus {
+  outline: 0;
+  border-color: var(--store-accent);
+}
+.el-dialog.store-support-dialog .support-panel__composer button {
+  min-width: 74px;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 18px;
+  background: var(--store-accent);
+  color: white;
+  font-size: 14px;
+}
+.el-dialog.store-support-dialog .support-panel__composer button:disabled {
+  background: var(--store-accent);
+  opacity: 0.45;
+}
+.el-dialog.store-support-dialog .support-panel__composer > p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #92a497;
+  margin: 8px 0 0;
+}
+.el-dialog.store-support-dialog .support-closed {
+  background: #edf5f0;
+  color: #748b7b;
+  padding: 14px;
+  flex: none;
+}
+.el-dialog.store-support-dialog .support-closed > button {
+  background: var(--store-accent);
+  color: white;
+}
+.pc-store
+  .support-panel:not(.support-panel--mobile)
+  .support-header-actions
+  > button {
+  color: var(--store-accent);
+  border-color: #c5dfd3;
+  border-radius: 6px;
+}
+.pc-store .support-panel:not(.support-panel--mobile) .support-new,
+.pc-store
+  .support-panel:not(.support-panel--mobile)
+  .support-panel__session.active {
+  background: var(--store-soft);
+  border-color: #b8d9cc;
+  color: var(--store-accent);
+}
+.pc-store
+  .support-panel:not(.support-panel--mobile)
+  .support-panel__composer
+  textarea:focus {
+  border-color: var(--store-accent);
+}
+.pc-store
+  .support-panel:not(.support-panel--mobile)
+  .support-panel__composer
+  button {
+  background: var(--store-accent);
+  border-radius: 6px;
+}
+.pc-store .account-content > .customer-message-center:has(> .store-notifications) {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+}
+.pc-store .store-notifications {
+  flex: 0 1 auto;
+  max-height: clamp(400px, calc(100dvh - 340px), 850px);
+}
+.store-message-filter-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.store-message-filter-actions > .el-button {
+  margin: 0;
+  min-height: 28px;
+  font-size: 12px;
+}
+
+body:has(.pc-store) .el-dialog:not(.store-support-dialog){display:flex;flex-direction:column;max-height:calc(100dvh - 64px);margin-top:min(8vh,64px)!important;margin-bottom:24px}
+body:has(.pc-store) .el-dialog:not(.store-support-dialog)>.el-dialog__header,body:has(.pc-store) .el-dialog:not(.store-support-dialog)>.el-dialog__footer{flex:none}
+body:has(.pc-store) .el-dialog:not(.store-support-dialog)>.el-dialog__body{min-height:0;overflow-y:auto}
+
+body:has(.pc-store) .sku-selection-dialog .sku-option.is-selected{border-color:#118b80;background:#e5f2ed;color:#0d746a}
+body:has(.pc-store) .sku-selection-dialog .sku-option:hover:not(:disabled){border-color:#118b80}
+body:has(.pc-store) .el-dialog.sku-selection-dialog .sku-sheet__footer .el-button.el-button--warning{border-color:#118b80;background:#118b80;color:white}
+
+/* A definite flex/grid track contains all conversation types, including closed histories. */
+.pc-store .customer-message-center > .support-panel:not(.support-panel--mobile) {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  max-height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+}
+.pc-store .support-panel__history > button { flex-shrink: 0; }
+.pc-store .support-panel__main, .pc-store .support-message-wrap,
+.pc-store .customer-message-detail, .pc-store .direct-panel { min-width: 0; min-height: 0; overflow: hidden; }
+.pc-store .support-panel__messages, .pc-store .support-panel__history,
+.pc-store .customer-message-list__items, .pc-store .customer-chat__messages,
+.pc-store .direct-panel__messages { overscroll-behavior: contain; overflow-anchor: none; }
+.pc-store .customer-message-center__body { overflow: hidden; }
+.pc-store .customer-chat__composer, .pc-store .direct-panel__composer,
+.pc-store .direct-panel__header { flex: none; }
+.pc-store .customer-chat__messages > *, .pc-store .direct-message { flex-shrink: 0; min-width: 0; }
+.pc-store .customer-message-detail img, .pc-store .support-bubble img { max-width: 100%; }
+.pc-store .customer-message-detail p, .pc-store .support-bubble p { overflow-wrap: anywhere; }
