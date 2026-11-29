@@ -1,6 +1,9 @@
 import { apiBaseUrl } from "./apiBase.js";
 /** Normalize display URLs in memory; never update persisted product records. */
 export function mediaUrl(value) {
+  return mediaUrlForApi(value, apiBaseUrl);
+}
+export function mediaUrlForApi(value, apiBase) {
   if (typeof value !== "string" || !value.trim()) return "";
   const source = value.trim();
   if (
@@ -28,8 +31,13 @@ export function mediaUrl(value) {
     if (
       (source.startsWith("/") || local) &&
       /^\/(uploads|api\/mall\/media)\//.test(path)
-    )
-      return apiBaseUrl + path + url.search + url.hash;
+    ) {
+      if (path.startsWith('/uploads/')) {
+        const origin = new URL(apiBase || '/', window.location.origin).origin;
+        return (origin === window.location.origin ? '' : origin) + path + url.search + url.hash;
+      }
+      return apiBase + path + url.search + url.hash;
+    }
     return url.href;
   } catch {
     return "";

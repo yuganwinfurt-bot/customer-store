@@ -33,6 +33,8 @@ npm run dev -- --host 127.0.0.1 --port 36173 --strictPort
 
 生产配置必须与 Nginx 的真实路由匹配。浏览器变量不得包含 API Key、数据库密码或共享桥接令牌。
 
+例如页面前缀为 `/store/`、API 前缀为 `/ecommerce/` 时，请求分别是 `/store/assets/...` 和 `/ecommerce/api/...`；既有上传图片入口仍为 `/uploads/...`，不会随 API 前缀变成 `/ecommerce/uploads/...`。旧商品记录中的本机图片地址仅在浏览器响应中转换，不改数据库。
+
 ## 公共组件
 
 ```text
